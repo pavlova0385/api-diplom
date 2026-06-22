@@ -48,18 +48,36 @@ public class LoginUserTest {
     }
 
     @Test
-    @DisplayName("Логин с неверными данными")
-    @Description("Проверяем ошибку авторизации")
-    public void loginWithWrongCredentials() {
+    @DisplayName("Логин с неверным email")
+    @Description("Проверяем ошибку авторизации при неверном email")
+    public void loginWithWrongEmail() {
 
-        User wrongUser =
+        User wrongEmailUser =
                 new User(
-                        "wrong@yandex.ru",
-                        "wrongPassword",
-                        "wrong"
+                        "wrong@mail.ru",
+                        user.getPassword(),
+                        user.getName()
                 );
 
-        userClient.login(wrongUser)
+        userClient.login(wrongEmailUser)
+                .then()
+                .statusCode(SC_UNAUTHORIZED)
+                .body("success", equalTo(false));
+    }
+
+    @Test
+    @DisplayName("Логин с неверным паролем")
+    @Description("Проверяем ошибку авторизации при неверном пароле")
+    public void loginWithWrongPassword() {
+
+        User wrongPasswordUser =
+                new User(
+                        user.getEmail(),
+                        "wrongPassword123",
+                        user.getName()
+                );
+
+        userClient.login(wrongPasswordUser)
                 .then()
                 .statusCode(SC_UNAUTHORIZED)
                 .body("success", equalTo(false));

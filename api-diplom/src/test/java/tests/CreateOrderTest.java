@@ -21,10 +21,10 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class CreateOrderTest {
 
-    private static final String INGREDIENT_1 =
+    private static final String FLUORESCENT_BUN =
             "61c0c5a71d1f82001bdaaa6d";
 
-    private static final String INGREDIENT_2 =
+    private static final String BIO_CUTLET =
             "61c0c5a71d1f82001bdaaa6f";
 
     private UserClient userClient;
@@ -57,8 +57,8 @@ public class CreateOrderTest {
 
         Order order =
                 new Order(Arrays.asList(
-                        INGREDIENT_1,
-                        INGREDIENT_2));
+                        FLUORESCENT_BUN,
+                        BIO_CUTLET));
 
         orderClient.createOrderAuth(order, accessToken)
                 .then()
@@ -73,8 +73,8 @@ public class CreateOrderTest {
 
         Order order =
                 new Order(Arrays.asList(
-                        INGREDIENT_1,
-                        INGREDIENT_2));
+                        FLUORESCENT_BUN,
+                        BIO_CUTLET));
 
         orderClient.createOrder(order)
                 .then()
@@ -89,8 +89,8 @@ public class CreateOrderTest {
 
         Order order =
                 new Order(Arrays.asList(
-                        INGREDIENT_1,
-                        INGREDIENT_2));
+                        FLUORESCENT_BUN,
+                        BIO_CUTLET));
 
         orderClient.createOrder(order)
                 .then()

@@ -40,7 +40,7 @@ public class CreateUserTest {
 
     @Test
     @DisplayName("Создание уникального пользователя")
-    @Description("Проверяем, что можно создать нового пользователя")
+    @Description("Проверяем успешное создание нового пользователя")
     public void createUniqueUser() {
 
         Response response = userClient.create(user);
@@ -53,12 +53,13 @@ public class CreateUserTest {
     }
 
     @Test
-    @DisplayName("Нельзя создать существующего пользователя")
-    @Description("Проверяем ошибку при создании пользователя с теми же данными")
+    @DisplayName("Нельзя создать уже существующего пользователя")
+    @Description("Проверяем ошибку при повторной регистрации")
     public void createExistingUser() {
 
-        Response firstResponse = userClient.create(user);
-        accessToken = firstResponse.path("accessToken");
+        Response response = userClient.create(user);
+
+        accessToken = response.path("accessToken");
 
         userClient.create(user)
                 .then()
@@ -67,8 +68,44 @@ public class CreateUserTest {
     }
 
     @Test
-    @DisplayName("Нельзя создать пользователя без обязательного поля")
-    @Description("Проверяем ошибку при отсутствии имени")
+    @DisplayName("Нельзя создать пользователя без email")
+    @Description("Проверяем обязательность поля email")
+    public void createUserWithoutEmail() {
+
+        User userWithoutEmail =
+                new User(
+                        null,
+                        user.getPassword(),
+                        user.getName()
+                );
+
+        userClient.create(userWithoutEmail)
+                .then()
+                .statusCode(SC_FORBIDDEN)
+                .body("message", equalTo(REQUIRED_FIELDS_MESSAGE));
+    }
+
+    @Test
+    @DisplayName("Нельзя создать пользователя без пароля")
+    @Description("Проверяем обязательность поля password")
+    public void createUserWithoutPassword() {
+
+        User userWithoutPassword =
+                new User(
+                        user.getEmail(),
+                        null,
+                        user.getName()
+                );
+
+        userClient.create(userWithoutPassword)
+                .then()
+                .statusCode(SC_FORBIDDEN)
+                .body("message", equalTo(REQUIRED_FIELDS_MESSAGE));
+    }
+
+    @Test
+    @DisplayName("Нельзя создать пользователя без имени")
+    @Description("Проверяем обязательность поля name")
     public void createUserWithoutName() {
 
         User userWithoutName =
